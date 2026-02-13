@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shajith ❤️ Firnas | Valentine Special</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle at top,#1a1a1a,#000);
+font-family:'Poppins',sans-serif;
+color:white;
+text-align:center;
+}
+
+/* GOLD TEXT */
+.gold{
+background:linear-gradient(to right,#d4af37,#fff6b7,#d4af37);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+/* GOLD PARTICLES */
+.particle{
+position:absolute;
+width:3px;
+height:3px;
+background:gold;
+border-radius:50%;
+opacity:0.6;
+animation:floatParticle 8s linear infinite;
+}
+
+@keyframes floatParticle{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:0.8;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* CARD */
+.container{
+position:relative;
+background:rgba(212,175,55,0.05);
+border:1px solid rgba(212,175,55,0.4);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 40px rgba(212,175,55,0.5);
+width:90%;
+max-width:420px;
+z-index:2;
+}
+
+/* Crescent Moon */
+.moon{
+position:absolute;
+top:-40px;
+right:-40px;
+width:120px;
+height:120px;
+border-radius:50%;
+box-shadow:30px 0 0 0 #d4af37;
+opacity:0.2;
+animation:moonGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes moonGlow{
+from{opacity:0.1;}
+to{opacity:0.3;}
+}
+
+/* Names */
+.names{
+font-family:'Great Vibes',cursive;
+font-size:2.6rem;
+margin-bottom:10px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px #d4af37;}
+to{text-shadow:0 0 30px #ffd700;}
+}
+
+.date{font-size:0.9rem;margin-bottom:5px;}
+.valentine{margin-bottom:20px;font-weight:600;}
+
+/* Buttons */
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+font-size:1rem;
+cursor:pointer;
+margin:10px;
+}
+
+#yesBtn{background:#d4af37;color:black;font-weight:bold;}
+#yesBtn:hover{transform:scale(1.1);}
+#noBtn{position:absolute;background:white;color:#d4af37;}
+
+/* Message */
+.message{margin-top:20px;display:none;}
+.verse{
+margin-top:20px;
+font-family:'Amiri',serif;
+font-size:1.2rem;
+direction:rtl;
+opacity:0;
+transition:opacity 2s ease;
+}
+.translation{
+margin-top:10px;
+font-size:0.85rem;
+opacity:0;
+transition:opacity 3s ease;
+color:#ddd;
+}
+
+/* Ring Animation */
+.ring{
+position:absolute;
+font-size:60px;
+animation:ringPop 1.5s ease forwards;
+}
+
+@keyframes ringPop{
+0%{transform:scale(0);opacity:0;}
+50%{transform:scale(1.3);opacity:1;}
+100%{transform:scale(1);opacity:0;}
+}
+
+/* Sparkles */
+.sparkle{
+position:absolute;
+width:6px;height:6px;
+background:gold;border-radius:50%;
+animation:spark 1.2s ease-out forwards;
+}
+
+@keyframes spark{
+0%{opacity:1;}
+100%{opacity:0;transform:translateY(-80px);}
+}
+
+/* Rose Petals */
+.petal{
+position:absolute;
+width:15px;height:15px;
+background:radial-gradient(circle,#ff4d6d,#c9184a);
+border-radius:50% 50% 50% 0;
+transform:rotate(45deg);
+animation:fall linear infinite;
+opacity:0.8;
+}
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(45deg);}
+100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Overlay */
+#musicOverlay{
+position:fixed;width:100%;height:100%;
+background:black;
+display:flex;justify-content:center;align-items:center;
+z-index:999;display:none;
+}
+.musicBox{
+background:#111;border:1px solid #d4af37;
+padding:30px;border-radius:20px;
+box-shadow:0 0 30px #d4af37;
+}
+.musicBox button{background:#d4af37;color:black;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div id="musicOverlay">
+<div class="musicBox">
+<p class="gold">💛</p>
+<button id="playMusic">Click me !!!</button>
+</div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="wedding.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+<div class="moon"></div>
+
+<div class="names gold">Shajith ❤️ Firnas</div>
+<div class="date gold">Married on 4th May 2025 💍</div>
+<div class="valentine gold">💖 Valentine Special 💖</div>
+
+<h1 class="gold">Will You Always Be My Valentine Noori? 💛</h1>
+
+<button id="yesBtn">Yes Forever 💍</button>
+
+<div class="message" id="message">
+Alhamdulillah… My heart chose you forever ✨
+</div>
+
+<div class="verse" id="verse">
+وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًۭا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ
+</div>
+
+<div class="translation" id="translation">
+"And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them; and He placed between you love and mercy." 💛
+</div>
+
+</div>
+
+<button id="noBtn">No 🙈</button>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const message=document.getElementById("message");
+const verse=document.getElementById("verse");
+const translation=document.getElementById("translation");
+const music=document.getElementById("bgMusic");
+const overlay=document.getElementById("musicOverlay");
+
+/* Smart Autoplay */
+window.addEventListener("load",()=>{
+let playPromise=music.play();
+if(playPromise!==undefined){
+playPromise.catch(()=>{overlay.style.display="flex";});
+}
+});
+document.getElementById("playMusic").onclick=function(){
+music.play();overlay.style.display="none";
+};
+
+/* NO button */
+function moveButton(){
+    const container = document.querySelector(".container");
+    const rect = container.getBoundingClientRect();
+
+    let x, y;
+    let validPosition = false;
+
+    while(!validPosition){
+        x = Math.random() * (window.innerWidth - 120);
+        y = Math.random() * (window.innerHeight - 60);
+
+        // Check if button overlaps container
+        if(
+            x + 120 < rect.left || 
+            x > rect.right || 
+            y + 60 < rect.top || 
+            y > rect.bottom
+        ){
+            validPosition = true;
+        }
+    }
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+moveButton();
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",(e)=>{e.preventDefault();moveButton();});
+
+/* YES */
+yesBtn.addEventListener("click",()=>{
+message.style.display="block";
+verse.style.opacity="1";
+translation.style.opacity="1";
+yesBtn.style.display="none";
+noBtn.style.display="none";
+createSparkles();
+createRing();
+});
+
+/* Sparkles */
+function createSparkles(){
+for(let i=0;i<40;i++){
+let s=document.createElement("div");
+s.classList.add("sparkle");
+s.style.left=(window.innerWidth/2+(Math.random()*200-100))+"px";
+s.style.top=(window.innerHeight/2)+"px";
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1200);
+}
+}
+
+/* Ring */
+function createRing(){
+let ring=document.createElement("div");
+ring.classList.add("ring");
+ring.innerHTML="💍";
+ring.style.left=(window.innerWidth/2-30)+"px";
+ring.style.top=(window.innerHeight/2-50)+"px";
+document.body.appendChild(ring);
+setTimeout(()=>ring.remove(),1500);
+}
+
+/* Petals */
+function createPetal(){
+let p=document.createElement("div");
+p.classList.add("petal");
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),10000);
+}
+setInterval(createPetal,500);
+
+/* Golden particles */
+function createParticle(){
+let part=document.createElement("div");
+part.classList.add("particle");
+part.style.left=Math.random()*100+"vw";
+part.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(part);
+setTimeout(()=>part.remove(),8000);
+}
+setInterval(createParticle,300);
+</script>
+
+</body>
+</html>
